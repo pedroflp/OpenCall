@@ -14,6 +14,9 @@ export const authOptions: AuthOptions = {
     DiscordProvider({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+      // O Discord passou a devolver `iss` no callback (RFC 9207); sem o issuer
+      // declarado o openid-client rejeita com "issuer must be configured".
+      issuer: "https://discord.com",
       authorization: {
         params: {
           scope: 'identify guilds email',
