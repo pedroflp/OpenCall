@@ -10,6 +10,8 @@ COPY package.json pnpm-lock.yaml ./
 # schema precisa estar presente antes do install porque o postinstall roda
 # `prisma generate`, que falha sem prisma/schema.prisma no diretório.
 COPY prisma ./prisma
+# pnpm aplica os patchedDependencies durante o install; sem a pasta o hash falha.
+COPY patches ./patches
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
